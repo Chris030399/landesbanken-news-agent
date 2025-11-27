@@ -1,0 +1,28 @@
+openapi: 3.0.1
+info:
+  title: Landesbanken News Agent
+  version: "1.0.0"
+servers:
+  - url: https://YOUR-DEPLOYMENT-URL
+paths:
+  /landesbanken-news:
+    get:
+      summary: Liefert aktuelle Meldungen zu Landesbanken
+      parameters:
+        - in: query
+          name: days
+          schema:
+            type: integer
+            default: 14
+      responses:
+        "200":
+          description: Deutsche Zusammenfassung + Markdown-Tabelle
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  summary:
+                    type: string
+                  table_markdown:
+                    type: string
